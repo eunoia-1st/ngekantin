@@ -88,6 +88,33 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
 // ==========================================
 // 6. RUTE KHUSUS PENJUAL (TENANT MIDDLEWARE)
 // ==========================================
+// Route::middleware(['auth', 'role:tenant'])->group(function () {
+
+//     // Dasbor utama pemantau pesanan masuk secara real-time
+//     Route::get('/tenant/dashboard', [TenantController::class, 'index'])->name('tenant.dashboard');
+
+//     // Aksi PATCH: Mengubah status pesanan dari tombol dasbor
+//     Route::patch('/tenant/order/{id}/status', [TenantController::class, 'updateStatus'])->name('tenant.order.update');
+
+//     // Halaman manajemen menu stan (Tambah, ubah harga, kontrol stok)
+//     Route::get('/tenant/menu', function () {
+//         return 'Halaman Manajemen Item Menu Makanan & Minuman';
+//     })->name('tenant.menu');
+
+//     // Pengaturan buka atau tutup stan kantin secara publik
+//     Route::get('/tenant/settings', function () {
+//         return 'Halaman Pengaturan Status Operasional Stan';
+//     })->name('tenant.settings');
+
+//     Route::view('/tenant/menu', 'tenant.menu')->name('tenant.menu');
+
+//     // Halaman Ringkasan Harian (Hanya UI)
+//     Route::view('/tenant/summary', 'tenant.summary')->name('tenant.summary');
+// });
+
+// ==========================================
+// 6. RUTE KHUSUS PENJUAL (TENANT MIDDLEWARE)
+// ==========================================
 Route::middleware(['auth', 'role:tenant'])->group(function () {
 
     // Dasbor utama pemantau pesanan masuk secara real-time
@@ -96,16 +123,12 @@ Route::middleware(['auth', 'role:tenant'])->group(function () {
     // Aksi PATCH: Mengubah status pesanan dari tombol dasbor
     Route::patch('/tenant/order/{id}/status', [TenantController::class, 'updateStatus'])->name('tenant.order.update');
 
-    // Halaman manajemen menu stan (Tambah, ubah harga, kontrol stok)
-    Route::get('/tenant/menu', function () {
-        return 'Halaman Manajemen Item Menu Makanan & Minuman';
-    })->name('tenant.menu');
-
     // Pengaturan buka atau tutup stan kantin secara publik
     Route::get('/tenant/settings', function () {
         return 'Halaman Pengaturan Status Operasional Stan';
     })->name('tenant.settings');
 
+    // Halaman manajemen menu stan (Memakai file view bladenya langsung)
     Route::view('/tenant/menu', 'tenant.menu')->name('tenant.menu');
 
     // Halaman Ringkasan Harian (Hanya UI)
